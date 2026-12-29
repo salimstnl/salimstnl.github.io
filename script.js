@@ -97,6 +97,18 @@ const SOCIAL_LINKS = [
     { href: 'mailto:stanley.salim@hotmail.com', label: 'Email', icon: 'fas fa-envelope' },
 ];
 
+const NAV_CONFIG = {
+    logoSrc: '/images/logo.png',
+    logoAlt: 'Stanley Salim Logo',
+    links: [
+        { href: '/', label: 'Home' },
+        { href: '/teaching/', label: 'Teaching' },
+        { href: '/blog/', label: 'Blog' },
+        { href: '/publication/', label: 'Publication' },
+        { href: '/about/', label: 'About' },
+    ],
+};
+
 /* --------------------------------------------------------------------------
    Helpers
    -------------------------------------------------------------------------- */
@@ -109,8 +121,13 @@ function renderMath(text) {
     return text;
 }
 
+function normalizePath(pathname) {
+    const withoutIndex = pathname.replace(/\/index\.html$/i, '/');
+    return withoutIndex.endsWith('/') ? withoutIndex : `${withoutIndex}/`;
+}
+
 /* --------------------------------------------------------------------------
-   1. Typewriter Title Animation
+   Typewriter Title Animation
    -------------------------------------------------------------------------- */
 function initTypewriter() {
     const typeWriterEl = document.getElementById('typewriter');
@@ -148,7 +165,7 @@ function initTypewriter() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Glowing Timeline Scroll Effect
+   Glowing Timeline Scroll Effect
    -------------------------------------------------------------------------- */
 function initTimelineGlow() {
     const timeline = document.getElementById('timeline');
@@ -181,7 +198,52 @@ function initTimelineGlow() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Mobile Drawer Navigation
+   Shared Navbar
+   -------------------------------------------------------------------------- */
+function initNavbar() {
+    const navEl = document.getElementById('site-nav');
+    if (!navEl) return;
+
+    // Ensure the mobile drawer overlay sits directly before <nav> on every page
+    if (!document.getElementById('navOverlay')) {
+        const overlay = document.createElement('div');
+        overlay.className = 'nav-overlay';
+        overlay.id = 'navOverlay';
+        navEl.before(overlay);
+    }
+
+    const currentPath = normalizePath(window.location.pathname);
+
+    const linksHtml = NAV_CONFIG.links
+        .map(({ href, label }) => {
+            const isActive = href === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(href);
+            const activeAttrs = isActive ? ' class="active" aria-current="page"' : '';
+            return `<a href="${href}"${activeAttrs}>${label}</a>`;
+        })
+        .join('\n                ');
+
+    navEl.innerHTML = `
+        <div class="nav-content">
+            <a href="/" class="logo">
+                <img src="${NAV_CONFIG.logoSrc}" alt="${NAV_CONFIG.logoAlt}" class="nav-logo-img">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <button class="nav-close-btn" id="navCloseBtn" aria-label="Close menu">&times;</button>
+                ${linksHtml}
+            </div>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    `;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Drawer Navigation
    -------------------------------------------------------------------------- */
 function initMobileNav() {
     const hamburgerBtn = document.getElementById('hamburgerBtn');
@@ -210,7 +272,7 @@ function initMobileNav() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Hero Section Spotlight Carousel
+   Hero Section Spotlight Carousel
    -------------------------------------------------------------------------- */
 function initCarousel() {
     const slides = document.querySelectorAll('.carousel-slide');
@@ -242,7 +304,7 @@ function initCarousel() {
 }
 
 /* --------------------------------------------------------------------------
-   5. "Math of the Day" Generator (KaTeX Rendering)
+   "Math of the Day" Generator (KaTeX Rendering)
    -------------------------------------------------------------------------- */
 function initMathOfTheDay() {
     const questionTextEl = document.getElementById('mathQuestionText');
@@ -290,7 +352,7 @@ function initMathOfTheDay() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Homepage Automatic Card Sync (Courses & Blogs)
+   Homepage Automatic Card Sync (Courses & Blogs)
    -------------------------------------------------------------------------- */
 async function syncCardsToHome({
     containerId,
@@ -348,7 +410,7 @@ function initHomeSync() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Shared Footer (Single Source of Truth)
+   Shared Footer
    -------------------------------------------------------------------------- */
 function initFooter() {
     const footerEl = document.getElementById('site-footer');
@@ -376,9 +438,10 @@ function initFooter() {
    Entry Point
    -------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
+    initNavbar();
+    initMobileNav();
     initTypewriter();
     initTimelineGlow();
-    initMobileNav();
     initCarousel();
     initMathOfTheDay();
     initHomeSync();
