@@ -4,146 +4,426 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Stanley Salim</title>
-    <meta name="description" content="Biography, academic trajectory, research interests, and featured interviews of Stanley Salim.">
-    
+    <meta name="description" content="Biography, research interests, cognitive mapping framework, and featured interview of Stanley Salim.">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="About | Stanley Salim">
+    <meta property="og:description" content="Mathematician, Founder of Vitademy, and Educator bridging pure mathematics research with human learning.">
+    <meta property="og:url" content="https://salimstnl.github.io/about/">
+    <meta property="og:image" content="https://salimstnl.github.io/images/about-profile.jpeg">
+
     <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <link rel="stylesheet" href="../style.css">
     <link rel="icon" type="image/png" href="../images/logo.png">
 
     <style>
-        /* Upgraded About Layout */
-        .about-hero-grid { 
-            display: grid; 
-            grid-template-columns: 1.2fr 0.8fr; 
-            gap: 4rem; 
-            align-items: center; 
-            margin-bottom: 4rem;
+        /* Page Layout */
+        .about-main { padding-top: 130px; }
+        .about-divider { margin: 5rem auto; }
+
+        /* Hero Bio Grid */
+        .about-hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
         }
-        
-        @media (max-width: 900px) {
-            .about-hero-grid { grid-template-columns: 1fr; text-align: center; }
+        .about-role-line {
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+        .ikigai-quote {
+            border-left: 4px solid var(--accent);
+            padding-left: 1.5rem;
+            margin: 1.75rem 0;
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            color: var(--text-main);
+            font-style: italic;
+        }
+        .about-bio p {
+            margin-bottom: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .about-bio p:last-child { margin-bottom: 0; }
+
+        /* Research Interests */
+        .research-interests { margin-top: 2rem; }
+        .research-label {
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+        .interest-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .interest-pill {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
         }
 
-        .profile-wrapper { 
-            position: relative; 
-            border-radius: 12px; 
-            padding: 1rem; 
-            background: rgba(255,255,255,0.02); 
-            border: 1px solid var(--border); 
+        /* Profile Image */
+        .profile-wrapper {
+            border-radius: 12px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
         }
-        
-        .profile-wrapper img { 
-            width: 100%; 
-            border-radius: 8px; 
-            display: block; 
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        .profile-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            background: var(--surface);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
         }
 
+        /* Centered 3-Button Row */
         .button-group-center {
-            display: flex; 
-            gap: 1.5rem; 
-            justify-content: center; 
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
             margin-top: 3rem;
+        }
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.9rem 1.85rem;
+            font-size: 0.98rem;
+            font-weight: 600;
+            min-width: 185px;
+        }
+
+        /* Vitademy Cognitive Mapping Grid */
+        .vitademy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            align-items: stretch;
+        }
+        .emerald-card,
+        .assessment-card {
+            padding: 2.5rem;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .emerald-card {
+            border-top: 3px solid #50C878;
+            background: linear-gradient(145deg, var(--surface) 80%, rgba(80, 200, 120, 0.06) 100%);
+        }
+        .emerald-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(80, 200, 120, 0.18);
+        }
+        .emerald-card img.species-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            background: var(--surface);
+            border: 1px solid rgba(80, 200, 120, 0.2);
+        }
+        .emerald-card:hover img.species-img { transform: none; }
+        .emerald-heading {
+            color: #50C878;
+            font-size: 1.4rem;
+            margin-bottom: 0.35rem;
+        }
+        .gli-subtitle {
+            display: inline-block;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            text-decoration: none;
+            opacity: 0.85;
+            margin-bottom: 1.25rem;
+            transition: color 0.2s ease, opacity 0.2s ease;
+        }
+        .gli-subtitle:hover {
+            color: #50C878;
+            opacity: 1;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .emerald-desc {
+            text-align: left;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            flex-grow: 1;
+        }
+        .btn-emerald {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 2rem;
+            padding: 0.8rem 1.4rem;
+            border-radius: 6px;
+            border: 1px solid #50C878;
+            color: #50C878;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+        .btn-emerald:hover {
+            background: #50C878;
+            color: var(--bg-darker);
+        }
+
+        .assessment-card {
+            justify-content: center;
+            align-items: center;
+            border-top: 3px solid var(--accent);
+        }
+        .assessment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(193, 177, 252, 0.14);
+        }
+        .assessment-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.9rem;
+        }
+        .assessment-desc {
+            color: var(--text-muted);
+            line-height: 1.75;
+            max-width: 34ch;
+            margin-bottom: 1.75rem;
+        }
+        .assessment-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .meta-pill {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+        }
+        .assessment-cta {
+            padding: 0.95rem 2.2rem;
+            font-size: 1rem;
+        }
+        .secondary-text-link {
+            margin-top: 1.15rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .secondary-text-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* Featured Media */
+        .video-section-wrap {
+            max-width: 860px;
+            margin: 2.5rem auto 0;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.65);
+            background: var(--bg-darker);
+        }
+        .video-container iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .video-caption {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-style: italic;
+            font-family: var(--font-serif);
+            margin-top: 1rem;
+        }
+
+        /* Closing Contact Line */
+        .closing-contact {
+            text-align: center;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .closing-contact p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 1.1rem;
+        }
+        .email-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
             flex-wrap: wrap;
         }
-
-        .ikigai-quote {
-            border-left: 4px solid var(--accent); 
-            padding-left: 1.5rem; 
-            margin: 2rem 0; 
-            font-family: var(--font-serif); 
-            font-size: 1.3rem; 
-            color: var(--text-main); 
-            font-style: italic; 
+        .email-plain {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.98rem;
+        }
+        .email-plain:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .copy-email-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .copy-email-btn:hover {
+            color: var(--text-main);
+            border-color: var(--accent);
+        }
+        .copy-email-btn.copied {
+            color: var(--correct);
+            border-color: var(--correct);
         }
 
-        /* Stats Ribbon Upgrade */
-        .stats-ribbon { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-            gap: 1.5rem; 
-            padding: 2.5rem; 
-            background: rgba(255,255,255,0.02); 
-            border: 1px solid var(--border); 
-            border-radius: 12px; 
-            margin-bottom: 5rem;
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                text-align: center;
+            }
+            .ikigai-quote {
+                border-left: none;
+                border-top: 2px solid var(--accent);
+                padding: 1rem 0 0;
+                margin: 1.75rem auto;
+                max-width: 28ch;
+            }
+            .interest-list { justify-content: center; }
+            .profile-wrapper {
+                max-width: 400px;
+                margin: 0 auto;
+            }
         }
-        
-        .stat-item { text-align: center; }
-        .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); font-family: var(--font-serif); margin-bottom: 0.5rem; }
-        .stat-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-        
-        /* Vitademy Species Card */
-        .emerald-card { border-top: 3px solid #50C878 !important; background: linear-gradient(145deg, var(--surface) 80%, rgba(80, 200, 120, 0.05) 100%); }
-        .emerald-card:hover { box-shadow: 0 10px 30px rgba(80, 200, 120, 0.2); transform: translateY(-5px); transition: all 0.3s ease; }
+        @media (max-width: 768px) {
+            .vitademy-grid { grid-template-columns: 1fr; }
+            .emerald-card,
+            .assessment-card { padding: 1.75rem; }
+            .about-divider { margin: 3.75rem auto; }
+        }
+        @media (max-width: 600px) {
+            .button-group-center {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-action { width: 100%; }
+        }
     </style>
 </head>
 <body>
 
     <nav id="site-nav"></nav>
 
-    <!-- Main Content -->
-    <main class="section" style="padding-top: 130px;">
+    <main class="section about-main">
         <div class="container">
-            
-            <!-- Bio Section Upgrade -->
+
+            <!-- Bio Section -->
             <div class="about-hero-grid">
                 <div class="about-text">
                     <h1 class="section-title">About Me</h1>
-                    <p class="section-subtitle" style="margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;">Mathematician • Founder of Vitademy • Educator</p>
-                    
-                    <div class="ikigai-quote">
-                        "The most powerful art is that of learning."[cite: 14]
+                    <p class="section-subtitle about-role-line">Mathematician &bull; Founder of Vitademy &bull; Educator</p>
+
+                    <blockquote class="ikigai-quote">
+                        &ldquo;The most powerful art is that of learning.&rdquo;
+                    </blockquote>
+
+                    <div class="about-bio">
+                        <p>From mentoring peers to coaching top-tier Indonesian National Science Olympiad (OSN) talents, I have observed how differently minds process complex logic. This fascination with cognitive mapping led me to found <strong>Vitademy</strong>, an EdTech venture built to leverage the hidden potential within students and professionals.</p>
+
+                        <p>At my core, I am a mathematician. My time at the Budapest University of Technology and Economics (BME), graduating with a GPA of 4.45/5.00, cemented my drive to pursue pure mathematics research and mathematical physics.</p>
+
+                        <p>My ultimate goal is to bridge these two worlds: translating rigorous pure research into accessible, applied digital platforms that empower human learning.</p>
                     </div>
-                    
-                    <p style="margin-bottom: 1.2rem; color: var(--text-muted); line-height: 1.8;">From mentoring peers to coaching top-tier Science Olympiad (OSN) talents, I have observed how differently minds process complex logic. This fascination with cognitive mapping led me to found <strong>Vitademy</strong>, an EdTech venture built to leverage the hidden potential within students and professionals.</p>
-                    
-                    <p style="margin-bottom: 1.2rem; color: var(--text-muted); line-height: 1.8;">At my core, I am a mathematician. My time at the Budapest University of Technology and Economics (BME), graduating with a GPA of 4.45/5.00[cite: 14], cemented my drive to pursue theoretical pure research and mathematical physics.</p>
-                    
-                    <p style="color: var(--text-muted); line-height: 1.8;">My ultimate goal is to bridge these two worlds: translating rigorous pure research into accessible, applied digital platforms that empower human learning.</p>
-                    
-                    <div class="research-interests" style="margin-top: 2rem; padding-left: 1rem; border-left: 2px solid var(--border);">
-                        <strong style="color: var(--text-main);">Research Interests:</strong> <span style="color: var(--text-muted);">Algebraic Geometry, Symplectic Topology, Homological Mirror Symmetry, and Complex Dynamics.</span>[cite: 14]
+
+                    <div class="research-interests">
+                        <span class="research-label">Research Interests</span>
+                        <div class="interest-list">
+                            <span class="interest-pill">Algebraic Geometry</span>
+                            <span class="interest-pill">Symplectic Topology</span>
+                            <span class="interest-pill">Homological Mirror Symmetry</span>
+                            <span class="interest-pill">Complex Dynamics</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="profile-wrapper">
-                    <img src="../images/about-profile.jpeg" alt="Stanley Salim" onerror="this.src='https://via.placeholder.com/400x500/1e1e24/C1B1FC?text=Stanley+Salim'">
+                    <img src="../images/about-profile.jpeg" alt="Stanley Salim">
                 </div>
             </div>
 
-            <!-- Centered Buttons -->
+            <!-- Centered 3-Button Row -->
             <div class="button-group-center">
-                <a href="../docs/resume.pdf" target="_blank" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.05rem; font-weight: 600;">
-                    <i class="fas fa-file-alt" style="margin-right: 8px;"></i> View Resume
+                <a href="../docs/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary btn-action">
+                    <i class="fas fa-file-alt" aria-hidden="true"></i> View Resume
                 </a>
-                <a href="mailto:stanley.salim@hotmail.com" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.05rem; font-weight: 600;">
-                    <i class="fas fa-envelope" style="margin-right: 8px;"></i> Get in Touch
+                <a href="../docs/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary btn-action">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i> View Academic CV
+                </a>
+                <a href="mailto:stanley.salim@hotmail.com" class="btn-primary btn-action">
+                    <i class="fas fa-envelope" aria-hidden="true"></i> Get in Touch
                 </a>
             </div>
 
-            <div class="section-divider" style="margin: 5rem auto;"></div>
-
-            <!-- Stats Ribbon (Surprise Upgrade) -->
-            <div class="stats-ribbon">
-                <div class="stat-item">
-                    <div class="stat-value">4.45 / 5.00</div>
-                    <div class="stat-label">BSc Mathematics (BME)[cite: 14]</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-value">HMS</div>
-                    <div class="stat-label">Homological Mirror Symmetry[cite: 14]</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-value">Vitademy</div>
-                    <div class="stat-label">VitaTest & VitaQuant[cite: 14]</div>
-                </div>
-            </div>
+            <div class="section-divider about-divider"></div>
 
             <!-- Cognitive Mapping Feature -->
             <div class="center-text">
@@ -151,24 +431,32 @@
                 <p class="section-subtitle">Cognitive species framework powering Vitademy.</p>
             </div>
 
-            <div class="about-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;">
-                <div class="card visual-card emerald-card" style="padding: 2.5rem; text-align: center; border-radius: 12px; display: flex; flex-direction: column;">
-                    <img src="../images/about-species.jpg" alt="Emerald Cognitive Species" style="max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid rgba(80, 200, 120, 0.2);" onerror="this.src='https://via.placeholder.com/600x350/1e1e24/50C878?text=Emerald+Species'">
-                    <h3 style="color: #50C878; margin-bottom: 0.5rem;"><i class="fas fa-brain"></i> My Species: Emerald (G-L-I)[cite: 14]</h3>
-                    <p style="text-align: left; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; flex-grow: 1;">As an Emerald, my cognitive mapping relies on abstract visualization and deep pattern recognition over rote memorization. This framework allows me to dissect complex theorems into manageable visual parts.</p>
-                    <a href="../docs/5cd.pdf" target="_blank" class="btn-outline" style="display: block; margin-top: 2rem; border-color: #50C878; color: #50C878;">
-                        <i class="fas fa-file-pdf"></i> Read the White Paper
+            <div class="vitademy-grid">
+                <div class="card emerald-card">
+                    <img src="../images/about-species.jpg" alt="Emerald cognitive species profile (Grounded, Elaborating, Internal)" class="species-img">
+                    <h3 class="emerald-heading"><i class="fas fa-brain" aria-hidden="true"></i> My Species: Emerald (G-L-I)</h3>
+                    <a href="https://vitademy.space/en/research" target="_blank" rel="noopener noreferrer" class="gli-subtitle">Grounded &middot; Elaborating &middot; Internal</a>
+                    <p class="emerald-desc">Built on Vitademy&rsquo;s cognitive dimensions framework, G-L-I captures how I think, learn, and solve problems&mdash;relying on abstract visualization and deep pattern recognition over rote memorization to break complex theorems into clear, manageable structures.</p>
+                    <a href="../docs/5cd.pdf" target="_blank" rel="noopener noreferrer" class="btn-emerald">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i> Read the White Paper
                     </a>
                 </div>
 
-                <div class="card visual-card" style="padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-radius: 12px; border: 1px solid var(--border);">
-                    <h3 style="margin-bottom: 1rem; font-size: 1.8rem;">What's Yours?</h3>
-                    <p style="margin-bottom: 2.5rem; color: var(--text-muted); line-height: 1.7;">Take the 10-minute assessment to evaluate your 5 cognitive dimensions and discover your personalized learning framework.</p>
-                    <a href="https://vitademy.space" target="_blank" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Take Free Assessment &rarr;</a>
+                <div class="card assessment-card">
+                    <h3 class="assessment-title">What&rsquo;s Yours?</h3>
+                    <p class="assessment-desc">Discover your cognitive species and get a learning framework matched to how your mind naturally processes complexity.</p>
+                    <div class="assessment-meta">
+                        <span class="meta-pill">~10 Minutes</span>
+                        <span class="meta-pill">5 Dimensions</span>
+                        <span class="meta-pill">32 Profiles</span>
+                        <span class="meta-pill">Free</span>
+                    </div>
+                    <a href="https://vitademy.space" target="_blank" rel="noopener noreferrer" class="btn-primary assessment-cta">Take Free Assessment &rarr;</a>
+                    <a href="https://vitademy.space/en/research" target="_blank" rel="noopener noreferrer" class="secondary-text-link">Explore the research behind VitaTest &rarr;</a>
                 </div>
             </div>
 
-            <div class="section-divider" style="margin: 5rem auto;"></div>
+            <div class="section-divider about-divider"></div>
 
             <!-- Featured BME Interview -->
             <div class="center-text">
@@ -176,9 +464,30 @@
                 <p class="section-subtitle">Budapest University of Technology and Economics International Student Feature.</p>
             </div>
 
-            <div style="max-width: 900px; margin: 3rem auto 0 auto;">
-                <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);">
-                    <iframe src="https://www.youtube.com/embed/HcQY-3EQJ-w?si=bohU8-o2t5zD2cRS" title="BME Student Feature Interview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position: absolute; top:0; left:0; width:100%; height:100%;"></iframe>
+            <div class="video-section-wrap">
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/HcQY-3EQJ-w"
+                        title="BME Student Feature Interview with Stanley Salim"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-caption">International student feature filmed at the Budapest University of Technology and Economics (BME).</p>
+            </div>
+
+            <div class="section-divider about-divider"></div>
+
+            <!-- Quiet Closing Contact -->
+            <div class="closing-contact">
+                <p>Open to research collaborations, teaching inquiries, and conversations on mathematics and learning.</p>
+                <div class="email-row">
+                    <a href="mailto:stanley.salim@hotmail.com" class="email-plain">stanley.salim@hotmail.com</a>
+                    <button type="button" class="copy-email-btn" onclick="copyEmail('stanley.salim@hotmail.com', this)">
+                        <i class="fas fa-copy" aria-hidden="true"></i> Copy
+                    </button>
                 </div>
             </div>
 
@@ -188,5 +497,47 @@
     <footer id="site-footer"></footer>
 
     <script src="../script.js"></script>
+    <script>
+        function copyEmail(email, btn) {
+            const originalHtml = btn.dataset.defaultLabel || btn.innerHTML;
+            btn.dataset.defaultLabel = originalHtml;
+
+            const showCopied = () => {
+                btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied';
+                btn.classList.add('copied');
+                clearTimeout(Number(btn.dataset.timerId));
+                btn.dataset.timerId = String(
+                    setTimeout(() => {
+                        btn.innerHTML = originalHtml;
+                        btn.classList.remove('copied');
+                    }, 2000)
+                );
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(email).then(showCopied).catch(() => fallbackCopyEmail(email, showCopied));
+            } else {
+                fallbackCopyEmail(email, showCopied);
+            }
+        }
+
+        function fallbackCopyEmail(text, onDone) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                onDone();
+            } catch (err) {
+                console.error('Failed to copy email:', err);
+            } finally {
+                textarea.remove();
+            }
+        }
+    </script>
 </body>
 </html>
