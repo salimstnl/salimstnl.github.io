@@ -15,17 +15,11 @@
     <link rel="icon" type="image/png" href="../images/logo.png">
 
     <style>
-        /* Reusing Teaching Page Modal & Filter Styles */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease; }
-        .modal-overlay.active { opacity: 1; }
-        .modal-content { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 800px; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
-        .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: all 0.3s; }
-        .modal-close:hover { background: var(--wrong); color: #fff; border-color: var(--wrong); transform: rotate(90deg); }
-        
+        /* Shared Search & Filter Styles */
         .search-input { padding: 0.8rem 1.2rem; background: var(--surface); border: 1px solid var(--border); color: var(--text-main); border-radius: 8px; font-family: var(--font-sans); font-size: 0.9rem; outline: none; transition: border-color 0.3s ease; width: 100%; }
         .search-input:focus { border-color: var(--accent); }
         .search-row { display: flex; gap: 1rem; width: 100%; max-width: 600px; }
-        
+
         .filter-tags-container { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; align-items: center; margin-top: 1rem; }
         .filter-tag { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted); padding: 0.4rem 1rem; border-radius: 20px; cursor: pointer; transition: all 0.2s ease; font-size: 0.85rem; font-family: var(--font-sans); user-select: none; }
         .filter-tag:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-main); }
@@ -33,12 +27,54 @@
 
         .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
         .blog-tag { padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        /* Blog Specific Styles */
-        .blog-thumbnail { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border); }
-        .modal-blog-img { width: 100%; max-width: 400px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 8px; margin: 0 auto 1.5rem auto; display: block; border: 1px solid var(--border); }
+
+        /* Blog Tag Colours */
+        .tag-science { background: rgba(168, 85, 247, 0.15); color: #c084fc; } /* Purple */
+        .tag-learning { background: rgba(234, 179, 8, 0.15); color: #facc15; } /* Amber */
+        .tag-productivity { background: rgba(37, 99, 235, 0.15); color: #60a5fa; } /* Royal Blue */
+        .tag-technology { background: rgba(13, 148, 136, 0.15); color: #2dd4bf; } /* Teal */
+        .tag-life { background: rgba(34, 197, 94, 0.15); color: #4ade80; } /* Green */
+
+        /* Blog Card Styles */
+        .blog-thumbnail { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border); display: block; }
+        .blog-date { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; display: block; font-family: var(--font-serif); font-style: italic; }
         .w-100 { width: 100%; text-align: center; margin-top: auto; }
-        .last-edited { font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+        .empty-state { grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem 1rem; font-style: italic; }
+        .empty-state[hidden] { display: none; }
+
+        /* Modal & Reading Ergonomics */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.active { opacity: 1; }
+        .modal-content { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto; padding: 1.25rem 2.5rem 3rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6); overscroll-behavior: contain; }
+
+        .modal-header-bar { position: sticky; top: 0; display: flex; justify-content: flex-end; z-index: 2; margin: 0 -1rem 0.25rem 0; pointer-events: none; }
+        .modal-close { pointer-events: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+        .modal-close:hover { background: var(--wrong); color: #fff; border-color: var(--wrong); transform: rotate(90deg); }
+
+        .modal-title { text-align: center; line-height: 1.3; margin: 0 auto 0.6rem auto; max-width: 24ch; }
+        .modal-meta { text-align: center; font-size: 0.9rem; color: var(--text-muted); font-family: var(--font-serif); font-style: italic; margin-bottom: 1.75rem; }
+        .modal-blog-img { width: 100%; max-width: 680px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin: 0 auto 2rem auto; display: block; border: 1px solid var(--border); }
+
+        .article-body { max-width: 65ch; margin: 0 auto; color: var(--text-main); opacity: 0.92; font-size: 1.05rem; line-height: 1.85; }
+        .article-body p { margin-bottom: 1.25rem; }
+        .article-body p:last-child { margin-bottom: 0; }
+        .article-body h3 { margin: 2rem 0 0.75rem; color: var(--text-main); line-height: 1.35; }
+        .article-body ul, .article-body ol { margin: 0 0 1.25rem 1.4rem; }
+        .article-body li { margin-bottom: 0.5rem; }
+        .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.1rem; margin: 1.5rem 0; font-family: var(--font-serif); font-style: italic; color: var(--text-muted); }
+
+        .modal-footer { max-width: 65ch; margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap; }
+        .copy-link-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted); padding: 0.5rem 1rem; border-radius: 8px; font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; transition: all 0.2s ease; }
+        .copy-link-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-main); border-color: var(--accent); }
+        .copy-link-btn.copied { color: var(--correct); border-color: var(--correct); }
+
+        @media (max-width: 640px) {
+            .search-row { flex-direction: column; }
+            .modal-overlay { padding: 0.75rem; }
+            .modal-content { padding: 1rem 1.25rem 2rem; max-height: 92vh; }
+            .modal-header-bar { margin-right: -0.25rem; }
+            .article-body { font-size: 1rem; line-height: 1.78; }
+        }
     </style>
 </head>
 <body>
@@ -48,14 +84,14 @@
     <main class="section" style="padding-top: 130px;">
         <div class="container">
             <div class="center-text">
-                <h1 class="section-title">The Company of Your Morning Coffee</h1>
+                <h1 class="section-title">Morning Coffee Companion</h1>
                 <p class="section-subtitle">Read my thoughts on everything from science to life lessons.</p>
             </div>
 
             <!-- Search, Sort & Filter Bar -->
             <div class="filter-bar" style="margin-top: 2rem; display: flex; flex-direction: column; align-items: center;">
                 <div class="search-row">
-                    <input type="text" id="blogSearch" placeholder="Search articles..." class="search-input" onkeyup="filterAndSortBlogs()" style="flex-grow: 1;">
+                    <input type="text" id="blogSearch" placeholder="Search articles..." class="search-input" oninput="filterAndSortBlogs()" style="flex-grow: 1;">
                     <select id="blogSort" class="search-input" onchange="filterAndSortBlogs()" style="width: auto; cursor: pointer;">
                         <option value="newest">Newest to Oldest</option>
                         <option value="oldest">Oldest to Newest</option>
@@ -64,61 +100,61 @@
                 </div>
                 
                 <div id="blogTagFilters" class="filter-tags-container">
-                    <button class="filter-tag" data-value="lifestyle" onclick="toggleBlogTag(this)">Lifestyle</button>
-                    <button class="filter-tag" data-value="productivity" onclick="toggleBlogTag(this)">Productivity</button>
-                    <button class="filter-tag" data-value="career" onclick="toggleBlogTag(this)">Career</button>
-                    <button class="filter-tag" data-value="entertainment" onclick="toggleBlogTag(this)">Entertainment</button>
-                    <button class="filter-tag" data-value="books" onclick="toggleBlogTag(this)">Books</button>
-                    <button class="filter-tag" data-value="travel" onclick="toggleBlogTag(this)">Travel</button>
-                    <button class="filter-tag" data-value="self-help" onclick="toggleBlogTag(this)">Self-Help</button>
-                    <button class="filter-tag" data-value="technology" onclick="toggleBlogTag(this)">Technology</button>
+                    <button type="button" class="filter-tag" data-value="science" aria-pressed="false" onclick="toggleBlogTag(this)">Science</button>
+                    <button type="button" class="filter-tag" data-value="learning" aria-pressed="false" onclick="toggleBlogTag(this)">Learning</button>
+                    <button type="button" class="filter-tag" data-value="productivity" aria-pressed="false" onclick="toggleBlogTag(this)">Productivity</button>
+                    <button type="button" class="filter-tag" data-value="technology" aria-pressed="false" onclick="toggleBlogTag(this)">Technology</button>
+                    <button type="button" class="filter-tag" data-value="life" aria-pressed="false" onclick="toggleBlogTag(this)">Life</button>
                 </div>
             </div>
 
             <div class="visual-grid-3" id="blogGrid" style="margin-top: 3rem;">
                 
                 <!-- Blog Card 1 (Newest) -->
-                <article class="card visual-card hover-scale blog-item" data-tags="technology productivity" data-date="2026-08-15" data-title="Cognitive Mapping & Learning Species" style="display: flex; flex-direction: column;">
-                    <img src="../images/blog-cognitive.png" alt="Thumbnail" class="blog-thumbnail">
+                <article class="card visual-card hover-scale blog-item" data-tags="learning technology" data-date="2026-08-15" data-title="Cognitive Mapping & Learning Species" style="display: flex; flex-direction: column;">
+                    <img src="../images/blog-cognitive.png" alt="Cognitive Mapping &amp; Learning Species" class="blog-thumbnail">
                     <div class="card-content" style="flex-grow: 1; display: flex; flex-direction: column;">
                         <div class="card-tags">
+                            <span class="blog-tag tag-learning">Learning</span>
                             <span class="blog-tag tag-technology">Technology</span>
-                            <span class="blog-tag tag-productivity">Productivity</span>
                         </div>
-                        <h3 class="blog-title" style="margin-bottom: 0.5rem;">Cognitive Mapping & Learning Species</h3>
+                        <span class="blog-date">August 2026</span>
+                        <h3 class="blog-title" style="margin-bottom: 0.5rem;">Cognitive Mapping &amp; Learning Species</h3>
                         <p class="blog-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Exploring how the 5 cognitive dimensions shape our understanding.</p>
-                        <button class="btn-primary w-100" onclick="openModal('modal-blog-1')">Read Article &rarr;</button>
+                        <button type="button" class="btn-primary w-100" onclick="openModal('cognitive-mapping')">Read Article &rarr;</button>
                     </div>
                 </article>
 
                 <!-- Blog Card 2 -->
-                <article class="card visual-card hover-scale blog-item" data-tags="productivity career" data-date="2026-03-10" data-title="The Art of Learning Under Constraints" style="display: flex; flex-direction: column;">
-                    <img src="../images/blog-constraints.png" alt="Thumbnail" class="blog-thumbnail">
+                <article class="card visual-card hover-scale blog-item" data-tags="productivity life" data-date="2026-03-10" data-title="The Art of Learning Under Constraints" style="display: flex; flex-direction: column;">
+                    <img src="../images/blog-constraints.png" alt="The Art of Learning Under Constraints" class="blog-thumbnail">
                     <div class="card-content" style="flex-grow: 1; display: flex; flex-direction: column;">
                         <div class="card-tags">
                             <span class="blog-tag tag-productivity">Productivity</span>
-                            <span class="blog-tag tag-career">Career</span>
+                            <span class="blog-tag tag-life">Life</span>
                         </div>
+                        <span class="blog-date">March 2026</span>
                         <h3 class="blog-title" style="margin-bottom: 0.5rem;">The Art of Learning Under Constraints</h3>
                         <p class="blog-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Why forcing 240 hours into a 24-hour day is greed, not ambition.</p>
-                        <button class="btn-primary w-100" onclick="openModal('modal-blog-2')">Read Article &rarr;</button>
+                        <button type="button" class="btn-primary w-100" onclick="openModal('learning-under-constraints')">Read Article &rarr;</button>
                     </div>
                 </article>
 
                 <!-- Blog Card 3 (Oldest) -->
-                <article class="card visual-card hover-scale blog-item" data-tags="books self-help" data-date="2021-12-05" data-title="Art vs. Science: What Exactly is Mathematics?" style="display: flex; flex-direction: column;">
-                    <img src="../images/blog-artvsscience.png" alt="Thumbnail" class="blog-thumbnail">
+                <article class="card visual-card hover-scale blog-item" data-tags="science" data-date="2021-12-05" data-title="Art vs. Science: What Exactly is Mathematics?" style="display: flex; flex-direction: column;">
+                    <img src="../images/blog-artvsscience.png" alt="Art vs. Science: What Exactly is Mathematics?" class="blog-thumbnail">
                     <div class="card-content" style="flex-grow: 1; display: flex; flex-direction: column;">
                         <div class="card-tags">
-                            <span class="blog-tag tag-books">Books</span>
-                            <span class="blog-tag tag-selfhelp">Self-Help</span>
+                            <span class="blog-tag tag-science">Science</span>
                         </div>
+                        <span class="blog-date">December 2021</span>
                         <h3 class="blog-title" style="margin-bottom: 0.5rem;">Art vs. Science: What Exactly is Mathematics?</h3>
                         <p class="blog-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Bridging the gap between rigid logic and creative problem-solving.</p>
-                        <button class="btn-primary w-100" onclick="openModal('modal-blog-3')">Read Article &rarr;</button>
+                        <button type="button" class="btn-primary w-100" onclick="openModal('art-vs-science')">Read Article &rarr;</button>
                     </div>
                 </article>
 
+                <p id="blogEmptyState" class="empty-state" hidden>No articles match your search or selected tags.</p>
             </div>
         </div>
     </main>
@@ -128,66 +164,86 @@
          ========================================== -->
 
     <!-- Modal 1 -->
-    <div id="modal-blog-1" class="modal-overlay" onclick="handleOutsideClick(event, 'modal-blog-1')">
+    <div id="cognitive-mapping" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-cognitive-mapping" onclick="handleOutsideClick(event, 'cognitive-mapping')">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('modal-blog-1')"><i class="fas fa-times"></i></button>
+            <div class="modal-header-bar">
+                <button type="button" class="modal-close" aria-label="Close article" onclick="closeModal('cognitive-mapping')"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
             <div class="card-tags" style="margin-bottom: 1rem; justify-content: center;">
+                <span class="blog-tag tag-learning">Learning</span>
                 <span class="blog-tag tag-technology">Technology</span>
-                <span class="blog-tag tag-productivity">Productivity</span>
             </div>
-            <h2 style="margin-bottom: 1.5rem; text-align: center;">Cognitive Mapping & Learning Species</h2>
+            <h2 id="title-cognitive-mapping" class="modal-title">Cognitive Mapping &amp; Learning Species</h2>
+            <p class="modal-meta">August 15, 2026 &middot; 1 min read</p>
             
-            <img src="../images/blog-cognitive-916.png" alt="Article Cover" class="modal-blog-img">
+            <img src="../images/blog-cognitive.png" alt="Cognitive Mapping &amp; Learning Species" class="modal-blog-img">
             
-            <div class="article-body" style="color: var(--text-muted); line-height: 1.8;">
-                <p style="margin-bottom: 1rem;">Human cognition is not a monolithic structure. Through my work building Vitademy, I realised that the friction students feel when learning complex mathematics rarely comes from a lack of intelligence; it comes from a mismatch in cognitive mapping.</p>
-                <p style="margin-bottom: 1rem;">By evaluating 5 core dimensions, we can isolate exactly how a person visualises abstraction and constructs logic. This is the foundation of identifying your 'Learning Species'.</p>
-                <p>When you understand your own architectural framework, learning stops being a battle of brute-force memorisation and becomes a strategic game of pattern recognition.</p>
+            <div class="article-body">
+                <p>Human cognition is not a monolithic structure. Through my work building Vitademy, I realized that the friction students feel when learning complex mathematics rarely comes from a lack of intelligence; it comes from a mismatch in cognitive mapping.</p>
+                <p>By evaluating 5 core dimensions, we can isolate exactly how a person visualizes abstraction and constructs logic. This is the foundation of identifying your 'Learning Species'.</p>
+                <p>When you understand your own architectural framework, learning stops being a battle of brute-force memorization and becomes a strategic game of pattern recognition.</p>
             </div>
-            
-            <div class="last-edited">Last edited: August 15, 2026</div>
+
+            <div class="modal-footer">
+                <button type="button" class="copy-link-btn" onclick="copyArticleLink('cognitive-mapping', this)">
+                    <i class="fas fa-link" aria-hidden="true"></i> Copy Link
+                </button>
+            </div>
         </div>
     </div>
 
     <!-- Modal 2 -->
-    <div id="modal-blog-2" class="modal-overlay" onclick="handleOutsideClick(event, 'modal-blog-2')">
+    <div id="learning-under-constraints" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-learning-under-constraints" onclick="handleOutsideClick(event, 'learning-under-constraints')">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('modal-blog-2')"><i class="fas fa-times"></i></button>
+            <div class="modal-header-bar">
+                <button type="button" class="modal-close" aria-label="Close article" onclick="closeModal('learning-under-constraints')"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
             <div class="card-tags" style="margin-bottom: 1rem; justify-content: center;">
                 <span class="blog-tag tag-productivity">Productivity</span>
-                <span class="blog-tag tag-career">Career</span>
+                <span class="blog-tag tag-life">Life</span>
             </div>
-            <h2 style="margin-bottom: 1.5rem; text-align: center;">The Art of Learning Under Constraints</h2>
+            <h2 id="title-learning-under-constraints" class="modal-title">The Art of Learning Under Constraints</h2>
+            <p class="modal-meta">March 10, 2026 &middot; 1 min read</p>
             
-            <img src="../images/blog-constraints-916.png" alt="Article Cover" class="modal-blog-img">
+            <img src="../images/blog-constraints.png" alt="The Art of Learning Under Constraints" class="modal-blog-img">
             
-            <div class="article-body" style="color: var(--text-muted); line-height: 1.8;">
-                <p style="margin-bottom: 1rem;">Balancing a startup, academic research, and personal life is a classic optimisation problem. We often mistake forcing 240 hours of workload into a 24-hour window as ambition, but mathematically, it is just greed.</p>
+            <div class="article-body">
+                <p>Balancing a startup, academic research, and personal life is a classic optimization problem. We often mistake forcing 240 hours of workload into a 24-hour window as ambition, but mathematically, it is just greed.</p>
                 <p>True productivity requires strategic patience. It requires acknowledging the constraints of the system and finding the lowest-energy path through it. Growth happens during the silent, constrained struggles, not the chaotic sprints.</p>
             </div>
-            
-            <div class="last-edited">Last edited: March 10, 2026</div>
+
+            <div class="modal-footer">
+                <button type="button" class="copy-link-btn" onclick="copyArticleLink('learning-under-constraints', this)">
+                    <i class="fas fa-link" aria-hidden="true"></i> Copy Link
+                </button>
+            </div>
         </div>
     </div>
 
     <!-- Modal 3 -->
-    <div id="modal-blog-3" class="modal-overlay" onclick="handleOutsideClick(event, 'modal-blog-3')">
+    <div id="art-vs-science" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="title-art-vs-science" onclick="handleOutsideClick(event, 'art-vs-science')">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('modal-blog-3')"><i class="fas fa-times"></i></button>
-            <div class="card-tags" style="margin-bottom: 1rem; justify-content: center;">
-                <span class="blog-tag tag-books">Books</span>
-                <span class="blog-tag tag-selfhelp">Self-Help</span>
+            <div class="modal-header-bar">
+                <button type="button" class="modal-close" aria-label="Close article" onclick="closeModal('art-vs-science')"><i class="fas fa-times" aria-hidden="true"></i></button>
             </div>
-            <h2 style="margin-bottom: 1.5rem; text-align: center;">Art vs. Science: What Exactly is Mathematics?</h2>
+            <div class="card-tags" style="margin-bottom: 1rem; justify-content: center;">
+                <span class="blog-tag tag-science">Science</span>
+            </div>
+            <h2 id="title-art-vs-science" class="modal-title">Art vs. Science: What Exactly is Mathematics?</h2>
+            <p class="modal-meta">December 5, 2021 &middot; 1 min read</p>
             
-            <img src="../images/blog-artvsscience-916.png" alt="Article Cover" class="modal-blog-img">
+            <img src="../images/blog-artvsscience.png" alt="Art vs. Science: What Exactly is Mathematics?" class="modal-blog-img">
             
-            <div class="article-body" style="color: var(--text-muted); line-height: 1.8;">
-                <p style="margin-bottom: 1rem;">Society views mathematics as a rigid science of absolute truths. Yet, those who study it at the highest levels understand it is profoundly artistic.</p>
+            <div class="article-body">
+                <p>Society views mathematics as a rigid science of absolute truths. Yet, those who study it at the highest levels understand it is profoundly artistic.</p>
                 <p>The numbers and symbols are merely the medium, much like paint to a canvas. The true essence of mathematics is the creative leap required to connect two seemingly unrelated structures, turning chaos into elegant symmetry.</p>
             </div>
-            
-            <div class="last-edited">Last edited: December 5, 2021</div>
+
+            <div class="modal-footer">
+                <button type="button" class="copy-link-btn" onclick="copyArticleLink('art-vs-science', this)">
+                    <i class="fas fa-link" aria-hidden="true"></i> Copy Link
+                </button>
+            </div>
         </div>
     </div>
 
@@ -195,72 +251,201 @@
 
     <script src="../script.js"></script>
     <script>
-        function openModal(id) {
+        const modalTimers = new Map();
+        let activeModalId = null;
+        let lastFocusedEl = null;
+
+        function openModal(id, updateHash = true) {
             const modal = document.getElementById(id);
-            if (!modal) return;
+            if (!modal || !modal.classList.contains('modal-overlay')) return;
+
+            if (activeModalId && activeModalId !== id) {
+                closeModal(activeModalId, false);
+            }
+
+            if (modalTimers.has(id)) {
+                clearTimeout(modalTimers.get(id));
+                modalTimers.delete(id);
+            }
+
+            lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            activeModalId = id;
+
+            const content = modal.querySelector('.modal-content');
+            if (content) content.scrollTop = 0;
+
             modal.style.display = 'flex';
-            setTimeout(() => { modal.classList.add('active'); }, 10);
-            document.body.style.overflow = 'hidden'; 
+            void modal.offsetWidth;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            if (updateHash && window.location.hash !== `#${id}`) {
+                history.replaceState(null, '', `#${id}`);
+            }
+
+            const closeBtn = modal.querySelector('.modal-close');
+            if (closeBtn) closeBtn.focus({ preventScroll: true });
         }
 
-        function closeModal(id) {
+        function closeModal(id, updateHash = true) {
             const modal = document.getElementById(id);
             if (!modal) return;
+
             modal.classList.remove('active');
-            setTimeout(() => { modal.style.display = 'none'; }, 300);
-            document.body.style.overflow = ''; 
+
+            if (modalTimers.has(id)) {
+                clearTimeout(modalTimers.get(id));
+            }
+
+            const timer = setTimeout(() => {
+                modal.style.display = 'none';
+                modalTimers.delete(id);
+            }, 300);
+            modalTimers.set(id, timer);
+
+            if (activeModalId === id) {
+                activeModalId = null;
+                document.body.style.overflow = '';
+            }
+
+            if (updateHash && window.location.hash === `#${id}`) {
+                history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+            }
+
+            if (updateHash && lastFocusedEl) {
+                lastFocusedEl.focus({ preventScroll: true });
+                lastFocusedEl = null;
+            }
         }
 
         function handleOutsideClick(event, id) {
-            if (event.target.classList.contains('modal-overlay')) {
+            if (event.target === event.currentTarget) {
                 closeModal(id);
             }
         }
-        
+
+        function syncModalWithHash() {
+            const id = window.location.hash.slice(1);
+            if (id && document.getElementById(id)?.classList.contains('modal-overlay')) {
+                openModal(id, false);
+            } else if (activeModalId) {
+                closeModal(activeModalId, false);
+            }
+        }
+
+        function copyArticleLink(id, btn) {
+            const url = `${window.location.origin}${window.location.pathname}#${id}`;
+            const originalHtml = btn.dataset.defaultLabel || btn.innerHTML;
+            btn.dataset.defaultLabel = originalHtml;
+
+            const showCopied = () => {
+                btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+                btn.classList.add('copied');
+                clearTimeout(Number(btn.dataset.timerId));
+                btn.dataset.timerId = String(
+                    setTimeout(() => {
+                        btn.innerHTML = originalHtml;
+                        btn.classList.remove('copied');
+                    }, 2000)
+                );
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(showCopied).catch(() => fallbackCopy(url, showCopied));
+            } else {
+                fallbackCopy(url, showCopied);
+            }
+        }
+
+        function fallbackCopy(text, onDone) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                onDone();
+            } catch (err) {
+                console.error('Failed to copy article link:', err);
+            } finally {
+                textarea.remove();
+            }
+        }
+
         function toggleBlogTag(btn) {
-            btn.classList.toggle('active');
+            const isActive = btn.classList.toggle('active');
+            btn.setAttribute('aria-pressed', String(isActive));
             filterAndSortBlogs();
         }
 
         function filterAndSortBlogs() {
-            const searchInput = document.getElementById('blogSearch').value.toLowerCase();
+            const searchInput = document.getElementById('blogSearch').value.trim().toLowerCase();
             const sortMethod = document.getElementById('blogSort').value;
-            const activeTags = Array.from(document.querySelectorAll('.filter-tag.active')).map(t => t.dataset.value.toLowerCase());
-            
+            const activeTags = Array.from(document.querySelectorAll('#blogTagFilters .filter-tag.active'))
+                .map((btn) => btn.dataset.value.toLowerCase());
+
             const grid = document.getElementById('blogGrid');
+            const emptyState = document.getElementById('blogEmptyState');
             const blogs = Array.from(grid.querySelectorAll('.blog-item'));
 
-            // 1. Filter
-            blogs.forEach(blog => {
+            let visibleCount = 0;
+
+            // 1. Filter (OR logic across selected tags with exact token matching)
+            blogs.forEach((blog) => {
                 const title = blog.dataset.title.toLowerCase();
                 const desc = blog.querySelector('.blog-desc').innerText.toLowerCase();
-                const tags = blog.dataset.tags.toLowerCase();
+                const tags = blog.dataset.tags.toLowerCase().split(/\s+/).filter(Boolean);
 
-                const matchesSearch = title.includes(searchInput) || desc.includes(searchInput);
-                const matchesTag = activeTags.length === 0 || activeTags.every(tag => tags.includes(tag));
+                const matchesSearch =
+                    !searchInput ||
+                    title.includes(searchInput) ||
+                    desc.includes(searchInput) ||
+                    tags.some((tag) => tag.includes(searchInput));
+                const matchesTag =
+                    activeTags.length === 0 ||
+                    activeTags.some((tag) => tags.includes(tag));
 
-                if (matchesSearch && matchesTag) {
-                    blog.style.display = 'flex';
-                } else {
-                    blog.style.display = 'none';
-                }
+                const isVisible = matchesSearch && matchesTag;
+                blog.style.display = isVisible ? 'flex' : 'none';
+                if (isVisible) visibleCount++;
             });
 
             // 2. Sort
             blogs.sort((a, b) => {
                 if (sortMethod === 'newest') {
                     return new Date(b.dataset.date) - new Date(a.dataset.date);
-                } else if (sortMethod === 'oldest') {
+                }
+                if (sortMethod === 'oldest') {
                     return new Date(a.dataset.date) - new Date(b.dataset.date);
-                } else if (sortMethod === 'title') {
+                }
+                if (sortMethod === 'title') {
                     return a.dataset.title.localeCompare(b.dataset.title);
                 }
                 return 0;
             });
 
-            // Re-append to DOM in sorted order
-            blogs.forEach(blog => grid.appendChild(blog));
+            blogs.forEach((blog) => grid.appendChild(blog));
+            if (emptyState) {
+                emptyState.hidden = visibleCount > 0;
+                grid.appendChild(emptyState);
+            }
         }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && activeModalId) {
+                closeModal(activeModalId);
+            }
+        });
+
+        window.addEventListener('hashchange', syncModalWithHash);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            filterAndSortBlogs();
+            syncModalWithHash();
+        });
     </script>
 </body>
 </html>
